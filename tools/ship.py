@@ -148,6 +148,9 @@ def main():
     # ---------- 0. 前置检查 ----------
     if run(["git", "status", "--porcelain"]).stdout.strip():
         fail("工作区不干净，先提交或清理再发版")
+    for key in ("user.name", "user.email"):
+        if not run(["git", "config", key], check=False).stdout.strip():
+            fail("git 未配置提交身份，先执行: git config %s \"<你的名字/邮箱>\"" % key)
     branch = run(["git", "rev-parse", "--abbrev-ref", "HEAD"]).stdout.strip()
     if branch != "main":
         fail("必须在 main 分支发版，当前: " + branch)
