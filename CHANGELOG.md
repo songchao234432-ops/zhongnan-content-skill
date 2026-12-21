@@ -1,5 +1,15 @@
 # 版本记录
 
+## v9.10.0 · 多平台通用打包（第 16 轮）
+
+- **不再挑目录**：`SKILL.md` 新增「文件怎么读（与安装路径、文件夹名无关）」；所有引用以自身所在目录为根，任意盘 / 任意深层目录 / 任意文件夹名可用。
+- **三种外壳，同一份内容**（`tools/build_release.py` 一条命令构建 + 自检）：
+  - `zhongnan-content-v9.10.0.zip`：顶层 `zhongnan-content/`，WorkBuddy 上传 / 文件夹型工具；
+  - `zhongnan-content-v9.10.0-flat.zip`：`SKILL.md` 直接在 ZIP 根，豆包技能 / 开放平台等要求根目录 `SKILL.md` 的平台；
+  - `zhongnan-content-v9.10.0-single.md`：单文件自包含（32 个 md 合并，§00–§31 带索引），只收文档/提示词的 AI 直接上传。
+- **迭代发布流程**：仓库 `zhongnan-content/` 为唯一源；改内容 → 升 `metadata.version` → `python tools/build_release.py` → 打 `v<version>` 标签推送 → Actions 自动构建并挂 Release。详见 `docs/多平台安装与迭代.md`。
+- 规则/内容不变（仍是 35/35 PASS、R0–R6 全 PASS）；仅新增打包说明与文档。
+
 ## v9.9.0 · 封版（第 15 轮）
 
 本版为交付给文员使用的封版包，汇总以下能力：

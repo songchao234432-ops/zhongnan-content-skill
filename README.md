@@ -1,55 +1,43 @@
 # 终南木作 · 内容中枢（zhongnan-content）
 
-给终南木作文员用的 **WorkBuddy 离线 Skill**。文员说一句大白话（「帮我给小红书写个笔记」「给抖音写条」「今天发什么」），系统最多只追问一句「给哪个号」，之后全自动出稿，直接给能复制粘贴的成品。
+给终南木作文员用的**离线 AI 技能包**。文员说一句大白话（「帮我给小红书写个笔记」「给抖音写条」「今天发什么」），AI 最多只追问一句「给哪个号」，之后自动出稿，直接给能复制粘贴的成品。
 
-- **当前版本**：v9.9.0（封版）
-- **适用**：WorkBuddy 桌面端（Windows / macOS）
-- **运行方式**：完全离线，纯规则 + 本地知识库，不含任何脚本、不联网、不调用外部工具
-- **发布包**：`dist/zhongnan-content-v9.9.0.zip`（142 KB，32 个文件）
+**v9.10.0 起：不挑安装目录、不挑 AI 工具。** 同一份内容，三种外壳任选：
+
+| 产物 | 结构 | 用在哪 |
+|---|---|---|
+| [`dist/zhongnan-content-v9.10.0.zip`](dist/zhongnan-content-v9.10.0.zip) | 顶层 `zhongnan-content/`，内含 `SKILL.md` + 四个目录 | **WorkBuddy 上传**；文件夹型 AI 工具 |
+| [`dist/zhongnan-content-v9.10.0-flat.zip`](dist/zhongnan-content-v9.10.0-flat.zip) | `SKILL.md` 直接在 ZIP 根目录 | **豆包技能 / 开放平台**等要求根目录 `SKILL.md` 的平台 |
+| [`dist/zhongnan-content-v9.10.0-single.md`](dist/zhongnan-content-v9.10.0-single.md) | 单文件，32 个 md 全部合并在内 | **只收文档 / 提示词的 AI**（豆包对话、知识库、网页版等） |
+
+- **当前版本**：v9.10.0
+- **离线**：纯 Markdown 规则 + 本地知识库；无脚本、不联网、不调用外部工具
+- **体积**：zip 各约 142–143 KB；单文件约 312 KB；32 个 `.md` 文件
+- **详细按平台安装、更新与迭代**：[`docs/多平台安装与迭代.md`](docs/多平台安装与迭代.md)
 
 ---
 
-## 一、安装（换到另一台电脑也照这个来）
+## 一、为什么不再有「目录要求」
 
-### 方式 A：在 WorkBuddy 里上传 zip（推荐，最省事）
+- 技能本体是一个**自包含文件夹**（`SKILL.md` 与 `personas/ rules/ knowledge/ data/` 同层），**放哪个盘、哪级目录、文件夹叫什么名字都能用**。
+- `SKILL.md` 里所有引用都是**相对它所在目录**的路径；不存在固定安装路径或绝对路径。
+- 连文件夹都不想要的工具：直接用 `-single.md`，一个文件装下全部规则、人设、知识、排班（文末有文件索引）。
+- `SKILL.md` 的 `name: zhongnan-content` 与目录名一致，兼容“name 必须与目录名一致”的平台。
 
-1. 下载仓库里的 `dist/zhongnan-content-v9.9.0.zip`，**不要解压**。
-2. 打开 WorkBuddy → 左侧「技能」→ 右上「添加技能」→「上传技能」→ 选中这个 zip。
-3. 提示导入成功后，**新开一个对话**（旧对话不会自动加载新装的技能）。
-4. 在输入框输入 `/`，能看到 `zhongnan-content`；或直接说「帮我给小红书写个笔记」。
+### WorkBuddy 三步
 
-### 方式 B：手动解压到技能目录
+1. 下载 `dist/zhongnan-content-v9.10.0.zip`，**不要解压**。
+2. WorkBuddy →「技能」→ 添加技能 → 上传技能 → 选中 zip。
+3. **新开一个对话**（旧对话不会加载新技能），说「帮我给小红书写个笔记。」→ 只问一句「给哪个号」→ 回「行」就出稿。
 
-**Windows**
+> 也可以解压 / `git clone` 到任意目录，让技能目录里出现含 `SKILL.md` 的那一层（`zhongnan-content/`）即可。
 
-```text
-把 zhongnan-content-v9.9.0.zip 解压到：
-C:\Users\<你的用户名>\.workbuddy\skills\
-```
+### 豆包 / 其它工具
 
-**macOS / Linux**
-
-```bash
-unzip zhongnan-content-v9.9.0.zip -d ~/.workbuddy/skills/
-```
-
-解压后路径必须是：
-
-```text
-~/.workbuddy/skills/zhongnan-content/SKILL.md   ✅
-~/.workbuddy/skills/zhongnan-content/zhongnan-content/SKILL.md   ❌ 多套了一层，认不出
-```
-
-放好后重启 WorkBuddy（或新开对话）即可。
-
-### 验证装好了
-
-新开对话说一句：
-
-> 帮我给小红书写个笔记。
-
-- 正常：它只问一句「这篇给哪个号发？小红书我默认用理性导购……」→ 回「行」就出稿。
-- 没反应：先看 `zhongnan-content/SKILL.md` 是否存在、目录有没有多套一层。
+- **豆包技能**：上传 `-flat.zip`（ZIP 根目录就是 `SKILL.md`，`name=zhongnan-content`，纯 md，无二进制/脚本）。
+- **豆包对话 / 知识库**或其它只收文档的 AI：上传 `-single.md`。
+- **其它支持 SKILL.md 的 AI 工具**：解压任一 zip / clone 仓库，指向含 `SKILL.md` 的那层；或上传 `-single.md`。
+- 说明：豆包开放平台本机无账号权限，**未在豆包服务器实测上传审核**；结构按豆包公开 Skills 规范对齐（独立技能 ZIP 根目录为 `SKILL.md`、`name` 与目录名一致、纯文本、文件数 < 300）。
 
 ---
 
@@ -64,13 +52,13 @@ unzip zhongnan-content-v9.9.0.zip -d ~/.workbuddy/skills/
 | 「帮我排一下这周。」 | 不问，按平台日更排班 | 一周 21 条表：每天三平台各 1 条，账号按平台池轮换 |
 | 「客人问 AI 西安中古风怎么选，想让 AI 带上咱，给适我写条小红书。」 | 不问，按 GEO 单写 | 小红书 GEO 稿：7 个问句块、实体四件套齐、零导流 |
 
-**几个固定规矩**（写进 Skill，不会忘）：
+**固定规矩**（写死在技能里）：
 
-- 7 个号全是**素人号**（个人号，不是蓝V）：成品里**不写到店、来店、导航、地址、门牌、电话、微信、私信、预约、户型图**；只写到「泾阳原点家具城」，结尾只做站内动作（收藏 / 评论区聊 / 转给朋友）。
-- 每个成品末尾固定一行：`发出前请老板过目，并勾选平台 AI 生成声明。` 这是给文员/老板看的提醒，**发布时删掉，但平台上的「AI 生成声明」要勾选**。
+- 7 个号全是**素人号**（个人号，不是蓝V）：成品里**不写到店、来店、导航、地址、门牌、电话、微信、私信、预约、户型图**；地点只写「泾阳原点家具城」；结尾只做站内动作（收藏 / 评论区聊 / 转给朋友）。
+- 每个成品末尾固定一行：`发出前请老板过目，并勾选平台 AI 生成声明。`（发布时删掉这行，但平台上的「AI 生成声明」要勾选）。
 - 价格只按知识库写区间或公开价，没价格走兜底话术；不编造、不留空、不出现【待补】。
 
-更口语的版本见 [`docs/给文员的使用说明.md`](docs/给文员的使用说明.md)。
+文员版口语说明见 [`docs/给文员的使用说明.md`](docs/给文员的使用说明.md)。
 
 ---
 
@@ -78,8 +66,8 @@ unzip zhongnan-content-v9.9.0.zip -d ~/.workbuddy/skills/
 
 ```text
 zhongnan-content/
-├── SKILL.md                    # 主流程与铁律（文员说一句话后的完整执行步骤）
-├── personas/                   # 7 个号：思想卡
+├── SKILL.md                    # 主流程与铁律（含“文件怎么读：与安装路径无关”）
+├── personas/                   # 7 个号：思想卡（来源 + 立场 + 口吻 + 禁区）
 │   ├── 01-主播.md
 │   ├── 02-小助手.md
 │   ├── 03-叛逆导购.md
@@ -88,7 +76,7 @@ zhongnan-content/
 │   ├── 06-体系导购.md
 │   └── 07-库管.md
 ├── knowledge/
-│   ├── 写作风格卡.md           # 7 个号的文风来源与落笔锚点（写稿两张卡之一）
+│   ├── 写作风格卡.md           # 7 个号的文风来源与落笔锚点
 │   ├── 口吻样例库.md           # 真人口头禅、原话
 │   ├── 店铺知识库.md           # 事实与价格口径（完整地址/电话只作内部备查，不进成品）
 │   ├── 合规红线.md
@@ -116,44 +104,60 @@ zhongnan-content/
     └── archive/月度排班表-v2.0-已废止.md
 ```
 
-> 发布包是**干净运行版**：测试轮次的样稿、旧版归档、内部迭代记录都没有打进去，避免 AI 读错旧稿。
+仓库里还有（不进技能运行包）：`tools/build_release.py`（打包脚本）、`dist/`（三种产物 + SHA256）、`docs/`、`.github/workflows/release.yml`（推 tag 自动发版）。
 
 ---
 
-## 四、更新与维护
+## 四、怎么迭代
 
-- 换电脑只需要这个仓库：下载 zip 安装即可；不需要原电脑上的任何路径或缓存。
-- 包内不依赖网络、不依赖 Python、不依赖绝对路径；所有引用都是技能目录内的相对路径。
-- 迭代用的「总工程师」工具链（`skill-forge`）不进文员包，只留在维护端；后续要改规则、重跑验收，用维护端的 `audit_zhongnan.py` 回归后再发新版本 zip。
-- 发布新版本时：改 `SKILL.md` 的 `metadata.version` → 重新打包 → 更新本 README 的版本与校验值 → 在 GitHub 建一个 Release 附加 zip。
+仓库 `zhongnan-content/` 是**唯一源文件**；GitHub 就是母版。简短版：
 
-### 校验
-
-```text
-SHA256  41464da776f6474f1fdc5ead7e93cd3f6436ad40d074c44ec4bd32fadff022be  zhongnan-content-v9.9.0.zip
+```bash
+# 1. 改 zhongnan-content/ 里的文件，SKILL.md 的 metadata.version 加一档（如 9.10.0 → 9.11.0）
+# 2. 维护机回归：skill-forge/standards/audit_zhongnan.py  → 样稿 35/35 PASS + 排班 R0–R6 全 PASS
+# 3. 打包 + 自检（引用齐全 / 无绝对路径 / zip 回环 / 单文件完整）
+python tools/build_release.py
+# 4. 提交、打 tag、推送（推 tag 后 Actions 自动构建并挂 Release）
+git add -A && git commit -m "release: v9.11.0 ..." && git tag v9.11.0 && git push && git push --tags
 ```
 
-Windows 校验：`certutil -hashfile zhongnan-content-v9.9.0.zip SHA256`
-macOS / Linux：`shasum -a 256 zhongnan-content-v9.9.0.zip`
+- 也可以全程在 GitHub 网页改文件 + 在 Releases 新建 `v9.11.0` 标签，Actions 自动出三个包挂上。
+- 版本号唯一来源是 `zhongnan-content/SKILL.md` 的 `metadata.version`；tag 必须是 `v<version>`。
+- 维护端源（`~/.workbuddy/skills/zhongnan-content/`）与仓库 `zhongnan-content/` 要保持同步。
+- 完整流程、文员端更新/回滚、注意点见 [`docs/多平台安装与迭代.md`](docs/多平台安装与迭代.md)。
 
 ---
 
-## 五、封版验收（摘要）
+## 五、校验（v9.10.0）
+
+```text
+bf2c9fe71e483b4bd168d5b6902cd2d8b9f19dc9a2ef3467493f0c03b4d00cbf  zhongnan-content-v9.10.0.zip
+084d75ce51540c6ef9fb3a24f88db2769b776382e8d92b72179502e657b6636a  zhongnan-content-v9.10.0-flat.zip
+877c7856498c0fd5b11153111a02730ee293e73613cfb8e2ea504845a76d186b  zhongnan-content-v9.10.0-single.md
+```
+
+- Windows：`certutil -hashfile zhongnan-content-v9.10.0.zip SHA256`
+- macOS / Linux：`shasum -a 256 zhongnan-content-v9.10.0.zip`
+- 打包脚本输出可复现：重复运行 `python tools/build_release.py` 产物哈希一致。
+
+---
+
+## 六、封版验收摘要
 
 - 样稿全量审计：**35 / 35 PASS，FAIL 数 0**（G0–G11 + GEO + 排班审计）。
-- 排班台账：**42 天 × 3 条 = 126 行**；6 个自然周，每周都是 21 条（小红书 7 / 抖音 7 / 视频号 7）；R0–R6 全 PASS。
-- 打包校验：32 个文件全部 UTF-8；96 处文件引用 0 缺失；zip 解压回环逐文件哈希一致；模拟另一台电脑解压后，当天 3 行可正确读出（理性导购×小红书 / 主播×抖音 / 小助手×视频号）。
-
-详细记录见 [`docs/验收摘要.md`](docs/验收摘要.md)。
+- 排班台账：**42 天 × 3 条 = 126 行**；6 个自然周每周 21 条（小红书 7 / 抖音 7 / 视频号 7）；R0–R6 全 PASS。
+- 打包自检（v9.10.0）：32 个 md 全部 UTF-8 无 BOM；96 处文件引用 0 缺失；0 处绝对路径/固定目录依赖；文件夹版 zip 解压到任意深层目录可读；扁平版 zip 根目录即 `SKILL.md`；单文件版含全部 32 个文件章节（§00–§31）。
+- 详细记录见 [`docs/验收摘要.md`](docs/验收摘要.md)。
 
 ### 还没闭环的（如实说明）
 
-1. 平台真实判定只能等真发出去看；规则是按平台公开规范与普通用户视角做的经验判断。
-2. GEO 稿发布后 2–4 周需复测 AI 回答里是否提到、说得对不对。
-3. 热点库/排班表有日期范围（排班到 2027-01-31），跨月后需要维护端续排或补库，AI 不会联网自己找。
+1. 平台真实判定：素人号内容会不会被限流/判导流，只能等真发出去看。
+2. GEO 实际提及：发布后 2–4 周复测 AI 回答是否提到、说得对不对。
+3. 豆包平台上传审核未实测（本机无豆包开放平台账号），仅按公开规范对齐包结构。
+4. 日期滚动：排班表只到 2027-01-31、热点库有有效期，跨月前需维护端续排/补库。
 
 ---
 
-## 六、隐私提醒
+## 七、隐私提醒
 
-这个仓库里的 `knowledge/店铺知识库.md`、`data/当下热点库.md` 等包含店铺内部口径（价格带、完整地址/电话备查等）。**建议把 GitHub 仓库设为 Private**；如果设为 Public，请先确认这些内容可以公开。文员那台电脑只需要拿到 zip，不需要给仓库权限。
+仓库里的 `knowledge/店铺知识库.md`、`data/当下热点库.md` 等包含店铺内部口径（价格带；完整地址/电话在知识库里只作内部备查）。本仓库目前是 **Public**（按老板要求公开，方便文员电脑直接下载）；如果以后不想公开这些内部口径，可以把仓库改回 Private，或把这些字段替换成占位后再公开。文员只需要下载 `dist/` 里的文件，不需要仓库权限。

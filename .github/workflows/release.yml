@@ -1,0 +1,42 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build artifacts
+        run: python tools/build_release.py
+
+      - name: Check tag matches SKILL.md version
+        run: |
+          VER=$(python tools/build_release.py --print-version)
+          echo "SKILL.md version=$VER tag=$GITHUB_REF_NAME"
+          test "v$VER" = "$GITHUB_REF_NAME"
+
+      - name: Create or update GitHub Release with assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "$TAG · 终南木作内容中枢（文员版）" \
+              --notes "自动构建产物：文件夹版 zip / 豆包扁平版 zip / 单文件自包含 md。安装与迭代说明见 docs/多平台安装与迭代.md。"
+          fi
+          gh release upload "$TAG" \
+            dist/zhongnan-content-v*.zip \
+            dist/zhongnan-content-v*-single.md \
+            dist/SHA256SUMS.txt --clobber
