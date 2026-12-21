@@ -9,6 +9,7 @@
   - `zhongnan-content-v9.10.0-single.md`：单文件自包含（32 个 md 合并，§00–§31 带索引），只收文档/提示词的 AI 直接上传。
 - **迭代发布流程**：仓库 `zhongnan-content/` 为唯一源；改内容 → 升 `metadata.version` → `python tools/build_release.py` → 打 `v<version>` 标签推送 → Actions 自动构建并挂 Release。详见 `docs/多平台安装与迭代.md`。
 - 规则/内容不变（仍是 35/35 PASS、R0–R6 全 PASS）；仅新增打包说明与文档。
+- 打包修正：zip 条目固定 `create_system=3`（Unix），Windows 本地构建与 GitHub Actions（Linux）逐字节一致；README 哈希与 Release 资产对齐。
 
 ## v9.9.0 · 封版（第 15 轮）
 

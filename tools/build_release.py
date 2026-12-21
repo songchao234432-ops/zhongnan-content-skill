@@ -123,6 +123,7 @@ def zip_write(path, entries, arc_prefix=""):
             arc = arc_prefix + rel
             zi = zipfile.ZipInfo(arc, date_time=ZIP_DATE)
             zi.compress_type = zipfile.ZIP_STORED
+            zi.create_system = 3  # Unix：Windows(0)/Linux(3) 统一，否则 zip 头不同、跨平台哈希不一致
             zi.external_attr = 0o644 << 16
             zf.writestr(zi, text.encode("utf-8"), compress_type=zipfile.ZIP_STORED)
 

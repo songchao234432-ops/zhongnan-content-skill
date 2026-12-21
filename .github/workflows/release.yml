@@ -98,3 +98,5 @@ jobs:
             alias/zhongnan-content-flat.zip \
             alias/zhongnan-content-single.md \
             --clobber
+          # 兜底：确保发布为正式版（非草稿）且成为 latest，否则 releases/latest/download 直链不可用
+          gh release edit "$TAG" --draft=false --latest
