@@ -2,7 +2,7 @@
 
 给终南木作文员用的**离线 AI 技能包**。文员说一句大白话（「帮我给小红书写个笔记」「给抖音写条」「今天发什么」），AI 最多只追问一句「给哪个号」，之后自动出稿，直接给能复制粘贴的成品。
 
-**v9.10.0 起：不挑安装目录、不挑 AI 工具。** 同一份内容，三种外壳任选：
+**不挑安装目录、不挑 AI 工具。** 同一份内容，三种外壳任选：
 
 | 产物 | 结构 | 用在哪 |
 |---|---|---|
@@ -10,9 +10,14 @@
 | [`dist/zhongnan-content-v9.10.0-flat.zip`](dist/zhongnan-content-v9.10.0-flat.zip) | `SKILL.md` 直接在 ZIP 根目录 | **豆包技能 / 开放平台**等要求根目录 `SKILL.md` 的平台 |
 | [`dist/zhongnan-content-v9.10.0-single.md`](dist/zhongnan-content-v9.10.0-single.md) | 单文件，32 个 md 全部合并在内 | **只收文档 / 提示词的 AI**（豆包对话、知识库、网页版等） |
 
-- **当前版本**：v9.10.0
+- **当前版本**：v9.10.0（以本仓库 `zhongnan-content/SKILL.md` 的 `metadata.version` 为准）
+- **固定直链（永远指向最新正式版，发新版不用改链接）**：
+  - 文件夹版：`https://github.com/songchao234432-ops/zhongnan-content-skill/releases/latest/download/zhongnan-content.zip`
+  - 扁平版：`…/releases/latest/download/zhongnan-content-flat.zip`
+  - 单文件：`…/releases/latest/download/zhongnan-content-single.md`
 - **离线**：纯 Markdown 规则 + 本地知识库；无脚本、不联网、不调用外部工具
-- **体积**：两个 zip 约 312–313 KB（不压缩存储，跨平台构建哈希一致）；单文件约 312 KB；32 个 `.md` 文件
+- **体积**：两个 zip 约 310 KB（不压缩存储，跨平台构建哈希一致）；单文件约 310 KB；32 个 `.md` 文件
+- **每次迭代怎么发版**：[`docs/维护流程.md`](docs/维护流程.md)（一条命令发版 + CI 守门 + 版本规则）
 - **详细按平台安装、更新与迭代**：[`docs/多平台安装与迭代.md`](docs/多平台安装与迭代.md)
 
 ---
@@ -104,27 +109,32 @@ zhongnan-content/
     └── archive/月度排班表-v2.0-已废止.md
 ```
 
-仓库里还有（不进技能运行包）：`tools/build_release.py`（打包脚本）、`dist/`（三种产物 + SHA256）、`docs/`、`.github/workflows/release.yml`（推 tag 自动发版）。
+仓库里还有（不进技能运行包）：`tools/build_release.py`（打包）、`tools/ship.py`（一键发版）、`tools/check_repo.py`（一致性守门）、`dist/`（三种产物 + SHA256）、`docs/`、`.github/workflows/`（`validate.yml` 守门 + `release.yml` 推 tag 自动发版）。
 
 ---
 
-## 四、怎么迭代
+## 四、怎么持续更新（仓库 = 永远最新的母版）
 
-仓库 `zhongnan-content/` 是**唯一源文件**；GitHub 就是母版。简短版：
+**约定（与主流 skill 仓库一致）**：
+
+- `main` 分支 = 最新版内容，任何时候 clone/下载都是最新；`zhongnan-content/` 是唯一源文件。
+- `tag vX.Y.Z` = 不可变快照，只增不改；`Releases` = 给文员装的正式包（三产物 + 固定直链）。
+- 每次改动必须升 `metadata.version` 并在 `CHANGELOG.md` 写小节，否则 CI 变红。
+
+**一条命令发版**（维护机，已改好母版或已改好仓库文件）：
 
 ```bash
-# 1. 改 zhongnan-content/ 里的文件，SKILL.md 的 metadata.version 加一档（如 9.10.0 → 9.11.0）
-# 2. 维护机回归：skill-forge/standards/audit_zhongnan.py  → 样稿 35/35 PASS + 排班 R0–R6 全 PASS
-# 3. 打包 + 自检（引用齐全 / 无绝对路径 / zip 回环 / 单文件完整）
-python tools/build_release.py
-# 4. 提交、打 tag、推送（推 tag 后 Actions 自动构建并挂 Release）
-git add -A && git commit -m "release: v9.11.0 ..." && git tag v9.11.0 && git push && git push --tags
+# 1) 维护机回归：skill-forge/standards/audit_zhongnan.py  → 样稿 35/35 PASS + 排班 R0–R6 全 PASS
+# 2) 一键发版：同步母版 → 升版本 → 写 CHANGELOG → 重建 dist → 改 README 哈希 → 提交 → 打 tag → 推送
+python tools/ship.py --from-master --bump minor \
+  --title "写作风格卡细化（第 17 轮）" --changes "要点1|要点2"
+# 3) 推 tag 后 GitHub Actions 自动建 Release，挂三产物 + 稳定文件名副本
 ```
 
-- 也可以全程在 GitHub 网页改文件 + 在 Releases 新建 `v9.11.0` 标签，Actions 自动出三个包挂上。
-- 版本号唯一来源是 `zhongnan-content/SKILL.md` 的 `metadata.version`；tag 必须是 `v<version>`。
-- 维护端源（`~/.workbuddy/skills/zhongnan-content/`）与仓库 `zhongnan-content/` 要保持同步。
-- 完整流程、文员端更新/回滚、注意点见 [`docs/多平台安装与迭代.md`](docs/多平台安装与迭代.md)。
+- 只修错字 / 格式用 `--bump patch`；改人设、规则、知识库、排班用 `--bump minor`；不兼容改动才 `--bump major`。
+- 不发版也能改的：`README.md`、`docs/`、`tools/`、`.github/` 里的说明与工程文件（不改变技能内容，不需要新版本）。
+- 全程在 GitHub 网页改：改 `zhongnan-content/` → 同一次提交里升 `metadata.version` 并写 `CHANGELOG.md` → CI 守门通过 → 到 Releases 新建 `v<version>` 标签，Actions 自动出包。
+- 完整维护手册（含版本规则表、发版后检查、回滚、数据过期提醒、别的仓库怎么做的调研）见 [`docs/维护流程.md`](docs/维护流程.md)；文员端安装/更新/回滚见 [`docs/多平台安装与迭代.md`](docs/多平台安装与迭代.md)。
 
 ---
 
@@ -139,6 +149,7 @@ bd6b84786bb5f0a5f4041072b2e71a22f72721b83556a7d2a4d66d2b76ad7980  zhongnan-conte
 - Windows：`certutil -hashfile zhongnan-content-v9.10.0.zip SHA256`
 - macOS / Linux：`shasum -a 256 zhongnan-content-v9.10.0.zip`
 - 打包脚本输出可复现：zip 用不压缩存储，Windows / Linux / macOS 重复运行 `python tools/build_release.py` 产物哈希完全一致（本地与 GitHub Actions 构建的 SHA256 相同）。
+- 上面的哈希块与 `dist/SHA256SUMS.txt` 由 `tools/ship.py` 在每次发版时自动回写，不需要手抄；`tools/check_repo.py` 会校验两者一致。
 
 ---
 
