@@ -12,7 +12,7 @@
 
 - **当前版本**：v9.10.0
 - **离线**：纯 Markdown 规则 + 本地知识库；无脚本、不联网、不调用外部工具
-- **体积**：zip 各约 142–143 KB；单文件约 312 KB；32 个 `.md` 文件
+- **体积**：两个 zip 约 312–313 KB（不压缩存储，跨平台构建哈希一致）；单文件约 312 KB；32 个 `.md` 文件
 - **详细按平台安装、更新与迭代**：[`docs/多平台安装与迭代.md`](docs/多平台安装与迭代.md)
 
 ---
@@ -131,14 +131,14 @@ git add -A && git commit -m "release: v9.11.0 ..." && git tag v9.11.0 && git pus
 ## 五、校验（v9.10.0）
 
 ```text
-bf2c9fe71e483b4bd168d5b6902cd2d8b9f19dc9a2ef3467493f0c03b4d00cbf  zhongnan-content-v9.10.0.zip
-084d75ce51540c6ef9fb3a24f88db2769b776382e8d92b72179502e657b6636a  zhongnan-content-v9.10.0-flat.zip
+19d4b07829dce6ff33bb71d949cf5e94b1037ff59a74672f9fb91ecca2badef0  zhongnan-content-v9.10.0.zip
+bd6b84786bb5f0a5f4041072b2e71a22f72721b83556a7d2a4d66d2b76ad7980  zhongnan-content-v9.10.0-flat.zip
 877c7856498c0fd5b11153111a02730ee293e73613cfb8e2ea504845a76d186b  zhongnan-content-v9.10.0-single.md
 ```
 
 - Windows：`certutil -hashfile zhongnan-content-v9.10.0.zip SHA256`
 - macOS / Linux：`shasum -a 256 zhongnan-content-v9.10.0.zip`
-- 打包脚本输出可复现：重复运行 `python tools/build_release.py` 产物哈希一致。
+- 打包脚本输出可复现：zip 用不压缩存储，Windows / Linux / macOS 重复运行 `python tools/build_release.py` 产物哈希完全一致（本地与 GitHub Actions 构建的 SHA256 相同）。
 
 ---
 

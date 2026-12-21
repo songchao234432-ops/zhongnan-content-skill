@@ -116,13 +116,15 @@ def validate(entries, version):
 
 
 def zip_write(path, entries, arc_prefix=""):
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+    # ZIP_STORED（不压缩）：不依赖各平台 zlib 版本，Windows / Linux / macOS 构建出的 zip 逐字节一致，
+    # 这样本地打包与 GitHub Actions 构建的 SHA256 完全相同。
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_STORED) as zf:
         for rel, text in entries:
             arc = arc_prefix + rel
             zi = zipfile.ZipInfo(arc, date_time=ZIP_DATE)
-            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.compress_type = zipfile.ZIP_STORED
             zi.external_attr = 0o644 << 16
-            zf.writestr(zi, text.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+            zf.writestr(zi, text.encode("utf-8"), compress_type=zipfile.ZIP_STORED)
 
 
 def build_single(entries, version):
