@@ -5,7 +5,7 @@
 用法：
   python tools/build_release.py                       # 按 zhongnan-content/SKILL.md 的 version 打包
   python tools/build_release.py --print-version       # 只打印当前版本号
-  python tools/build_release.py --expect-version 9.10.0   # 版本不一致直接失败（CI 用）
+  python tools/build_release.py --expect-version 0.1.0   # 版本不一致直接失败（CI 用）
 
 产物（dist/）：
   zhongnan-content-v<ver>.zip         顶层目录 zhongnan-content/（WorkBuddy 上传 / 文件夹型客户端）
@@ -85,7 +85,7 @@ def parse_frontmatter(text):
     if not name_m:
         fail("frontmatter 缺少 name")
     if not ver_m:
-        fail('frontmatter 缺少 metadata.version（形如 version: "9.10.0"）')
+        fail('frontmatter 缺少 metadata.version（形如 version: "0.1.0"）')
     if name_m.group(1) != PACKAGE_NAME:
         fail("frontmatter name=%r 必须等于目录名 %r" % (name_m.group(1), PACKAGE_NAME))
     return fm, body, name_m.group(1), ver_m.group(1)
@@ -93,7 +93,7 @@ def parse_frontmatter(text):
 
 def validate(entries, version):
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-        fail("版本号必须形如 9.10.0: %r" % version)
+        fail("版本号必须形如 0.1.0: %r" % version)
     ref_re = re.compile(r"`((?:rules|knowledge|personas|data)/[^`\s]+\.md)`")
     abs_re = re.compile(r"(?:^|[\s(（\"'`])[A-Za-z]:[/\\]|/Users/|/home/|\.workbuddy")
     have = {rel for rel, _ in entries}

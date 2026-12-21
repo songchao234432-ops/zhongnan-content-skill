@@ -7,7 +7,7 @@ description: |
   触发词：终南木作、帮我写、给XX写、写个笔记、写条抖音、写条视频号、今天发什么、写内容、出文案。
 metadata:
   author: "WorkBuddy 为终南木作定制"
-  version: "9.10.0"
+  version: "0.1.0"
 ---
 
 # 终南木作 · 内容中枢

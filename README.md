@@ -6,11 +6,11 @@
 
 | 产物 | 结构 | 用在哪 |
 |---|---|---|
-| [`dist/zhongnan-content-v9.10.0.zip`](dist/zhongnan-content-v9.10.0.zip) | 顶层 `zhongnan-content/`，内含 `SKILL.md` + 四个目录 | **WorkBuddy 上传**；文件夹型 AI 工具 |
-| [`dist/zhongnan-content-v9.10.0-flat.zip`](dist/zhongnan-content-v9.10.0-flat.zip) | `SKILL.md` 直接在 ZIP 根目录 | **豆包技能 / 开放平台**等要求根目录 `SKILL.md` 的平台 |
-| [`dist/zhongnan-content-v9.10.0-single.md`](dist/zhongnan-content-v9.10.0-single.md) | 单文件，32 个 md 全部合并在内 | **只收文档 / 提示词的 AI**（豆包对话、知识库、网页版等） |
+| [`dist/zhongnan-content-v0.1.0.zip`](dist/zhongnan-content-v0.1.0.zip) | 顶层 `zhongnan-content/`，内含 `SKILL.md` + 四个目录 | **WorkBuddy 上传**；文件夹型 AI 工具 |
+| [`dist/zhongnan-content-v0.1.0-flat.zip`](dist/zhongnan-content-v0.1.0-flat.zip) | `SKILL.md` 直接在 ZIP 根目录 | **豆包技能 / 开放平台**等要求根目录 `SKILL.md` 的平台 |
+| [`dist/zhongnan-content-v0.1.0-single.md`](dist/zhongnan-content-v0.1.0-single.md) | 单文件，32 个 md 全部合并在内 | **只收文档 / 提示词的 AI**（豆包对话、知识库、网页版等） |
 
-- **当前版本**：v9.10.0（以本仓库 `zhongnan-content/SKILL.md` 的 `metadata.version` 为准）
+- **当前版本**：v0.1.0（以本仓库 `zhongnan-content/SKILL.md` 的 `metadata.version` 为准）
 - **固定直链（永远指向最新正式版，发新版不用改链接）**：
   - 文件夹版：`https://github.com/songchao234432-ops/zhongnan-content-skill/releases/latest/download/zhongnan-content.zip`
   - 扁平版：`…/releases/latest/download/zhongnan-content-flat.zip`
@@ -31,7 +31,7 @@
 
 ### WorkBuddy 三步
 
-1. 下载 `dist/zhongnan-content-v9.10.0.zip`，**不要解压**。
+1. 下载 `dist/zhongnan-content-v0.1.0.zip`，**不要解压**。
 2. WorkBuddy →「技能」→ 添加技能 → 上传技能 → 选中 zip。
 3. **新开一个对话**（旧对话不会加载新技能），说「帮我给小红书写个笔记。」→ 只问一句「给哪个号」→ 回「行」就出稿。
 
@@ -131,23 +131,23 @@ python tools/ship.py --from-master --bump minor \
 # 3) 推 tag 后 GitHub Actions 自动建 Release，挂三产物 + 稳定文件名副本
 ```
 
-- 只修错字 / 格式用 `--bump patch`；改人设、规则、知识库、排班用 `--bump minor`；不兼容改动才 `--bump major`。
+- 当前处于 **0.x 起步阶段**：只修错字 / 格式用 `--bump patch`（v0.1.0 → v0.1.1）；改人设、规则、知识库、排班、风格卡用 `--bump minor`（v0.1.0 → v0.2.0）；0.x 阶段即使有不兼容调整也用 `minor` 并在 CHANGELOG 标迁移；稳定到 1.0.0 之后破坏性改动才用 `--bump major`。
 - 不发版也能改的：`README.md`、`docs/`、`tools/`、`.github/` 里的说明与工程文件（不改变技能内容，不需要新版本）。
 - 全程在 GitHub 网页改：改 `zhongnan-content/` → 同一次提交里升 `metadata.version` 并写 `CHANGELOG.md` → CI 守门通过 → 到 Releases 新建 `v<version>` 标签，Actions 自动出包。
 - 完整维护手册（含版本规则表、发版后检查、回滚、数据过期提醒、别的仓库怎么做的调研）见 [`docs/维护流程.md`](docs/维护流程.md)；文员端安装/更新/回滚见 [`docs/多平台安装与迭代.md`](docs/多平台安装与迭代.md)。
 
 ---
 
-## 五、校验（v9.10.0）
+## 五、校验（v0.1.0）
 
 ```text
-a218533fd875059af7b66dd029a5cd8747bddffb993a39550d2c47afc630d934  zhongnan-content-v9.10.0.zip
-54fa3b30306017c0b3904fea36a1afdb65561c78b3694ed12ae211603aee2e8c  zhongnan-content-v9.10.0-flat.zip
-877c7856498c0fd5b11153111a02730ee293e73613cfb8e2ea504845a76d186b  zhongnan-content-v9.10.0-single.md
+9e4c23467bc1f4d5fadd9e5d9b52ba300732096029b4c7d4a5ae715c58d7ceab  zhongnan-content-v0.1.0.zip
+3fdde3ae45a129719aee6820a7ce5348958b9c5bf402605b1e6bc3134549a86a  zhongnan-content-v0.1.0-flat.zip
+7c3022941dcb8cd81f7f591244ee7f3c742dd1782c2818e6d43072d6c394958a  zhongnan-content-v0.1.0-single.md
 ```
 
-- Windows：`certutil -hashfile zhongnan-content-v9.10.0.zip SHA256`
-- macOS / Linux：`shasum -a 256 zhongnan-content-v9.10.0.zip`
+- Windows：`certutil -hashfile zhongnan-content-v0.1.0.zip SHA256`
+- macOS / Linux：`shasum -a 256 zhongnan-content-v0.1.0.zip`
 - 打包脚本输出可复现：zip 用不压缩存储并固定 `create_system=3`，Windows / Linux / macOS 重复运行 `python tools/build_release.py` 产物逐字节一致（本地与 GitHub Actions 构建的 SHA256 相同，也与本仓库已有 Release 资产一致）。
 - 上面的哈希块与 `dist/SHA256SUMS.txt` 由 `tools/ship.py` 在每次发版时自动回写，不需要手抄；`tools/check_repo.py` 会校验两者一致。
 
@@ -157,7 +157,7 @@ a218533fd875059af7b66dd029a5cd8747bddffb993a39550d2c47afc630d934  zhongnan-conte
 
 - 样稿全量审计：**35 / 35 PASS，FAIL 数 0**（G0–G11 + GEO + 排班审计）。
 - 排班台账：**42 天 × 3 条 = 126 行**；6 个自然周每周 21 条（小红书 7 / 抖音 7 / 视频号 7）；R0–R6 全 PASS。
-- 打包自检（v9.10.0）：32 个 md 全部 UTF-8 无 BOM；96 处文件引用 0 缺失；0 处绝对路径/固定目录依赖；文件夹版 zip 解压到任意深层目录可读；扁平版 zip 根目录即 `SKILL.md`；单文件版含全部 32 个文件章节（§00–§31）。
+- 打包自检（v0.1.0）：32 个 md 全部 UTF-8 无 BOM；96 处文件引用 0 缺失；0 处绝对路径/固定目录依赖；文件夹版 zip 解压到任意深层目录可读；扁平版 zip 根目录即 `SKILL.md`；单文件版含全部 32 个文件章节（§00–§31）。
 - 详细记录见 [`docs/验收摘要.md`](docs/验收摘要.md)。
 
 ### 还没闭环的（如实说明）

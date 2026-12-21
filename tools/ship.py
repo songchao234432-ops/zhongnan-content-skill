@@ -8,7 +8,7 @@
 用法：
   python tools/ship.py --bump minor --title "写作风格卡细化（第 17 轮）" \\
       --changes "要点1|要点2" --from-master
-  python tools/ship.py --version 9.11.0 --title "..." --from-master
+  python tools/ship.py --version 0.2.0 --title "..." --from-master
   python tools/ship.py --bump patch --title "..." --dry-run
 
 参数：
@@ -24,7 +24,8 @@
 
 规则：
   - 版本号唯一来源：zhongnan-content/SKILL.md 的 metadata.version；tag 必须是 v<version>。
-  - 修改 zh项内容（personas/rules/knowledge/data）升 minor；仅修错字/格式升 patch；破坏性改动升 major。
+  - 0.x 起步阶段：修错字/格式升 patch；改内容（personas/rules/knowledge/data）或兼容性调整升 minor；
+    到 1.0.0 之后，破坏性改动才升 major（0.x 的破坏性改动也至少升 minor 并在 CHANGELOG 标迁移）。
   - 已打出的 tag 不移动、不删除；出问题就再发一个更高版本。
   - 不要手改 dist/ 和 README 的哈希块：本脚本重跑 build_release.py 后自动回写。
 """
@@ -119,7 +120,7 @@ def collect_master(src):
 
 
 def changed_files():
-    """会随本次发版变动的说明类文件（验收摘要.md 是 v9.10.0 封版快照，不参与滚动）。"""
+    """会随本次发版变动的说明类文件（验收摘要.md 是 v0.1.0 初始交付版快照，不参与滚动）。"""
     out = [README]
     if DOCS.is_dir():
         for p in sorted(DOCS.glob("*.md")):
